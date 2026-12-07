@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 import io,json,base64
 from pathlib import Path
-html=Path('/mnt/data/frame-studio-v11.html').read_text(); results=[]
+html=(Path(__file__).resolve().parents[1] / 'index.html').read_text(); results=[]
 def record(n,fn):
  try: fn(); results.append((n,'PASS',''))
  except Exception as e: results.append((n,'FAIL',str(e)[:250]))
