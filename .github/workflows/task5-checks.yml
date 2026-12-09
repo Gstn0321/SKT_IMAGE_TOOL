@@ -1,0 +1,36 @@
+name: Task 5 fixed checks
+
+on:
+  push:
+    branches: [assignment5-chatgpt-undo-redo]
+    paths:
+      - index.html
+      - tests/test-undo-redo.py
+      - .github/workflows/task5-checks.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixed-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Execute all ten fixed checks in Chromium
+        shell: bash
+        run: |
+          set -o pipefail
+          python tests/test-undo-redo.py | tee task5-results.json
+      - name: Preserve actual test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: task5-results
+          path: task5-results.json
