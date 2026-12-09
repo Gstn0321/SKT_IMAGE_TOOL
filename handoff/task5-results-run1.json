@@ -1,0 +1,128 @@
+{
+  "start_utc": "2026-12-09T07:25:10.321456+00:00",
+  "end_utc": "2026-12-09T07:25:14.916779+00:00",
+  "chromium_version": "159.0.8154.6",
+  "passed": 10,
+  "total": 10,
+  "results": [
+    {
+      "id": "T05-F01",
+      "result": "PASS",
+      "actual": {
+        "value": "A",
+        "undo_disabled": true,
+        "redo_disabled": false,
+        "canvas_matches_expected": true
+      }
+    },
+    {
+      "id": "T05-F02",
+      "result": "PASS",
+      "actual": {
+        "value": "B",
+        "undo_disabled": false,
+        "redo_disabled": true,
+        "canvas_matches_expected": true
+      }
+    },
+    {
+      "id": "T05-F03",
+      "result": "PASS",
+      "actual": {
+        "value": "72",
+        "label": "72 px",
+        "undo_disabled": true,
+        "redo_disabled": false,
+        "canvas_matches_expected": true
+      }
+    },
+    {
+      "id": "T05-F04",
+      "result": "PASS",
+      "actual": {
+        "value": "#ffffff",
+        "undo_disabled": true,
+        "redo_disabled": false,
+        "canvas_matches_expected": true
+      }
+    },
+    {
+      "id": "T05-F05",
+      "result": "PASS",
+      "actual": {
+        "value": "50",
+        "number": "50",
+        "label": "540 px (목표)",
+        "undo_disabled": true,
+        "redo_disabled": false,
+        "canvas_matches_expected": true
+      }
+    },
+    {
+      "id": "T05-F06",
+      "result": "PASS",
+      "actual": {
+        "value": "1:1",
+        "width": "1080",
+        "height": "1080",
+        "resolution": "1080x1080",
+        "device": "",
+        "canvas_dimensions": [
+          1080,
+          1080
+        ],
+        "label": "1080 × 1080 px",
+        "undo_disabled": true,
+        "redo_disabled": false,
+        "canvas_matches_expected": true
+      }
+    },
+    {
+      "id": "T05-F07",
+      "result": "PASS",
+      "actual": {
+        "value": "4:5",
+        "width": "1080",
+        "height": "1350",
+        "resolution": "1080x1350",
+        "device": "",
+        "canvas_dimensions": [
+          1080,
+          1350
+        ],
+        "label": "1080 × 1350 px",
+        "undo_disabled": false,
+        "redo_disabled": true,
+        "canvas_matches_expected": true
+      }
+    },
+    {
+      "id": "T05-F08",
+      "result": "PASS",
+      "actual": {
+        "value": "A",
+        "undo_disabled": true,
+        "redo_disabled": false,
+        "canvas_matches_expected": true
+      }
+    },
+    {
+      "id": "T05-F09",
+      "result": "PASS",
+      "actual": {
+        "value": "C",
+        "undo_disabled": false,
+        "redo_disabled": true,
+        "canvas_matches_expected": true
+      }
+    },
+    {
+      "id": "T05-F10",
+      "result": "PASS",
+      "actual": {
+        "undo_disabled": true,
+        "redo_disabled": true
+      }
+    }
+  ]
+}
