@@ -34,3 +34,47 @@ jobs:
         with:
           name: task5-results
           path: task5-results.json
+      - name: Check out exact Task 3 baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 2f1e42c92966dd78569586df2b06739376c474e1
+          path: baseline
+      - name: Run unchanged Task 3 regression checks on both sources
+        shell: bash
+        run: |
+          set -o pipefail
+          # Only adapt the hardcoded executable location to the bundled Chromium.
+          # The original regression script and all 26 assertions are unchanged.
+          for variant in baseline updated; do
+            script=tests/test-script.py
+            if [ "$variant" = baseline ]; then script=baseline/tests/test-script.py; fi
+            python - "$script" <<'PY' | tee "task3-${variant}-results.json"
+          import runpy, sys
+          from playwright.sync_api import BrowserType
+          original = BrowserType.launch
+          def launch(self, **kwargs):
+              kwargs.pop("executable_path", None)
+              return original(self, **kwargs)
+          BrowserType.launch = launch
+          runpy.run_path(sys.argv[1], run_name="__main__")
+          PY
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          old = json.loads(Path("task3-baseline-results.json").read_text())
+          new = json.loads(Path("task3-updated-results.json").read_text())
+          for name, result in [("baseline", old), ("updated", new)]:
+              passed = sum(row[1] == "PASS" for row in result["results"])
+              print(f"{name}: {passed}/{len(result['results'])} PASS; page errors: {len(result['errors'])}")
+          assert len(old["results"]) == len(new["results"]) == 26
+          assert [row[0] for row in old["results"]] == [row[0] for row in new["results"]]
+          assert all(row[1] == "PASS" for row in old["results"] + new["results"])
+          assert not old["errors"] and not new["errors"]
+          PY
+      - name: Preserve regression outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: task3-regression-results
+          path: task3-*-results.json
