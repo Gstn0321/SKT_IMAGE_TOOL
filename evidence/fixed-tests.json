@@ -1,0 +1,61 @@
+{
+  "source_commit": "2f1e42c92966dd78569586df2b06739376c474e1",
+  "frozen_before_ai_a": true,
+  "feature": "durable template storage and restoration",
+  "limits": {
+    "minutes_per_session": 60,
+    "user_prompt_submissions_per_session": 15
+  },
+  "cases": [
+    {
+      "id": "T05-F01",
+      "input": "Create a solid-background template named 카드A with words 안녕하세요",
+      "expected": "One template appears with name 카드A and data.words=안녕하세요"
+    },
+    {
+      "id": "T05-F02",
+      "input": "After creating 카드A reload the same http-origin page",
+      "expected": "One saved 카드A remains and loading restores 안녕하세요"
+    },
+    {
+      "id": "T05-F03",
+      "input": "Create 카드A then change words to 수정완료, update selected template and reload",
+      "expected": "CardA has words 수정완료 after reload"
+    },
+    {
+      "id": "T05-F04",
+      "input": "Create 카드A, delete it and reload",
+      "expected": "CardA count is zero after reload"
+    },
+    {
+      "id": "T05-F05",
+      "input": "Create 카드A, 카드B and 카드C with separate names",
+      "expected": "Three items with three different nonempty IDs"
+    },
+    {
+      "id": "T05-F06",
+      "input": "Import valid version 1 JSON containing one valid template JSON복원",
+      "expected": "JSON복원 appears and can load its saved text"
+    },
+    {
+      "id": "T05-F07",
+      "input": "With 카드A saved, import malformed JSON text {",
+      "expected": "Visible error and stored 카드A unchanged"
+    },
+    {
+      "id": "T05-F08",
+      "input": "With 카드A saved, import {\"version\":1,\"templates\":[{}]}",
+      "expected": "Visible error and stored 카드A unchanged"
+    },
+    {
+      "id": "T05-F09",
+      "input": "With 카드A saved, import valid JSON having two templates with the same id",
+      "expected": "Visible error and stored 카드A unchanged"
+    },
+    {
+      "id": "T05-F10",
+      "input": "With 카드A saved, simulate localStorage.setItem throwing QuotaExceededError and attempt to create 카드B",
+      "expected": "Visible save error and stored 카드A unchanged"
+    }
+  ]
+}
